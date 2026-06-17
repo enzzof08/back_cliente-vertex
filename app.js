@@ -1,0 +1,30 @@
+const express   = require ('express')
+const cors      = require ('cors')
+const bodyparser = require('body-parser')
+
+const app = express()
+
+const corsOptions = {
+    origin:['*'],   
+    methods: 'GET, POST, PUT, DELETE, OPTION',  
+    allowedHeaders: ['Content-type', 'Authorization'] 
+}
+
+
+
+app.use(cors(corsOptions))
+
+
+//pizza
+const pizzarouter = require('./routes/pizza.router.js')
+app.use('/v1/senai/pizzaria/pizza', cors(), pizzarouter)
+
+//tipo
+const tiporouter = require('./routes/tipo.router.js')
+app.use('/v1/senai/pizzaria/pizza/tipo', cors(), tiporouter)
+
+
+//porta da API
+app.listen(8080, function(){
+    console.log('API aguardando novas requisições ...')
+})
